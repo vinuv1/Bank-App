@@ -1,0 +1,559 @@
+BANKING APPLICATION - MASTER PROJECT PLAN
+=========================================
+
+DOCUMENT PURPOSE
+----------------
+This is the single source-of-truth project guide for the Banking Application.
+Keep this file in the project root and update the "Current Progress" section
+whenever a phase is completed. If project context is lost in a future chat,
+share this file so development can continue using the same plan, technologies,
+features, architecture, and implementation decisions.
+
+PROJECT OVERVIEW
+----------------
+Project name: GreenBank (Banking Application)
+Tagline: SMART BANKING. GREENER FUTURE.
+Repository: https://github.com/vinuv1/Bank-App.git
+Project type: Full-stack simulated banking application
+Development strategy: Backend-first (FastAPI + PostgreSQL + WebSockets), then
+                      Frontend connected directly to real APIs (no mock data).
+Main goal: Build a professional banking application for learning and portfolio
+purposes, with Customer, Staff, and Admin roles.
+
+IMPORTANT SCOPE:
+- This is a SIMULATED banking application.
+- Do not connect to real bank accounts or move real money.
+- Use test/demo users, accounts, and balances.
+- Treat financial records carefully even in a simulation.
+- Build backend validation and transaction-safe logic; do not rely only on
+  frontend checks.
+
+CURRENT PROJECT STRUCTURE
+-------------------------
+Bank-App/
+|
++-- frontend/             React + Vite application
++-- backend/              FastAPI application (planned)
++-- database/             Database scripts/schema notes (planned)
++-- docs/                 Project documentation
++-- README.md
++-- .gitignore
+
+FRONTEND STRUCTURE (CURRENTLY STARTED)
+--------------------------------------
+frontend/
++-- src/
+    +-- assets/
+    +-- components/
+    |   +-- common/
+    |   +-- forms/
+    |   +-- layout/
+    +-- constants/
+    +-- context/
+    +-- hooks/
+    +-- pages/
+    |   +-- admin/
+    |   +-- auth/
+    |   +-- customer/
+    |   +-- staff/
+    +-- routes/
+    +-- services/
+    +-- utils/
+    +-- App.jsx
+    +-- App.css
+    +-- index.css
+    +-- main.jsx
+
+CURRENT FRONTEND TECHNOLOGIES
+-----------------------------
+- React: Build the user interface using reusable components.
+- Vite: Development server and production build tool.
+- JavaScript: Main frontend programming language.
+- Node.js: Runtime used by frontend development tools.
+- npm: Install and manage JavaScript packages.
+- React Router DOM: Client-side navigation between pages.
+- Axios: Send HTTP requests from React to the backend.
+- TanStack Query: Fetch, cache, refresh, and invalidate server data.
+- React Hook Form: Manage forms and form state.
+- Zod: Validate form data and input schemas.
+- @hookform/resolvers: Connect Zod validation to React Hook Form.
+- Lucide React: Icons.
+
+Installed frontend dependencies (confirmed previously):
+@hookform/resolvers
+@tanstack/react-query
+axios
+lucide-react
+react
+react-dom
+react-hook-form
+react-router-dom
+zod
+vite
+@vitejs/plugin-react
+oxlint
+(Type packages and Vite devtools packages are also installed.)
+
+BACKEND TECHNOLOGIES (PLANNED)
+------------------------------
+- Python: Backend programming language.
+- FastAPI: Build REST API endpoints and WebSocket endpoints.
+- Uvicorn: Run the FastAPI application.
+- Pydantic: Validate request and response data.
+- Pydantic Settings: Load configuration from environment variables.
+- SQLAlchemy: Python ORM for database access.
+- PostgreSQL: Relational database.
+- Psycopg: PostgreSQL database driver.
+- Alembic: Manage database schema migrations.
+- JWT / PyJWT: Create and verify access tokens.
+- pwdlib + Argon2: Securely hash and verify passwords.
+- Pytest: Backend automated tests.
+
+DATABASE
+--------
+Database: PostgreSQL
+
+Planned main tables:
+1. users
+   - User identity, name, email, phone, password hash, role, status.
+2. accounts
+   - Account number/reference, owner, account type, currency, status.
+3. ledger_entries
+   - Immutable debit and credit records for financial movements.
+4. transfers
+   - Transfer request, sender, recipient, amount, status, reference.
+5. payees
+   - Beneficiaries saved by a customer.
+6. transfer_approvals
+   - Staff approval/rejection information when approval is required.
+7. refresh_tokens
+   - Refresh-token/session records, expiry and revocation information.
+8. audit_logs
+   - Important user, staff, admin and financial actions.
+9. notifications
+   - In-app alerts and notification read status.
+
+Use database foreign keys, unique constraints, indexes, timestamps, and
+appropriate numeric/decimal types for money. Never use floating-point values
+for monetary calculations.
+
+USER ROLES AND FEATURES
+-----------------------
+
+A. CUSTOMER
+- Register and log in.
+- View customer dashboard.
+- View account list and account details.
+- View available/current balance.
+- Transfer simulated money to another account.
+- Add, view, and manage beneficiaries/payees.
+- View transaction history.
+- Search/filter transactions by date, type, status, and amount.
+- View/download account statements.
+- View notifications.
+- Manage profile and account security details.
+
+B. STAFF
+- Staff login and role-protected dashboard.
+- View customers and customer account information according to permissions.
+- View transfers awaiting review.
+- Review transfer details.
+- Approve or reject transfers when approval is required.
+- View transaction records.
+- Handle customer service requests (if included in later scope).
+- Record staff actions in audit logs.
+
+C. ADMIN
+- Admin login and role-protected dashboard.
+- View overall application statistics.
+- Create/manage staff users.
+- View/manage customers.
+- View/manage accounts and account statuses.
+- Monitor transfers and transactions.
+- Configure simulated transaction limits.
+- Review audit logs.
+- Manage application-level settings.
+
+FRONTEND PAGE PLAN
+------------------
+Shared:
+- Login page
+- Registration page
+- Unauthorized / Not Found page
+- Shared header/navigation
+- Protected route handling
+- Role-based route handling
+
+Customer pages:
+- Customer Dashboard
+- My Accounts
+- Account Details
+- Transfer Money
+- Beneficiaries
+- Transaction History
+- Account Statements
+- Notifications
+- Profile / Settings
+
+Staff pages:
+- Staff Dashboard
+- Customer List / Customer Details
+- Pending Transfers
+- Transfer Review
+- Transaction Monitoring
+- Customer Requests (optional future feature)
+
+Admin pages:
+- Admin Dashboard
+- User Management
+- Staff Management
+- Account Management
+- Transaction Monitoring
+- Transfer Limits / Settings
+- Audit Logs
+
+DASHBOARD DESIGN DIRECTION
+--------------------------
+Use a clean, modern, professional banking interface:
+- Sidebar navigation.
+- Top header with user/profile and notifications.
+- Account balance summary.
+- Income and expense summaries where meaningful.
+- Quick action buttons.
+- Recent transactions table.
+- Account overview cards.
+- Loading, empty, success, and error states.
+- Responsive layout for desktop, tablet, and mobile.
+- Accessible labels, keyboard navigation, and readable contrast.
+
+PHASE-BY-PHASE DEVELOPMENT ROADMAP (BACKEND-FIRST FLOW)
+------------------------------------------------------
+
+PHASE 1 - Project Setup and Foundation
+Status: Completed (with initial Sidebar shell)
+Tasks:
+1. Create GitHub repository and clone it.
+2. Create root folders: frontend, backend, database, docs.
+3. Set up React + Vite frontend and verify dependencies.
+4. Configure .gitignore and README.
+5. Set up GreenBank branding (index.html title/favicon, Sidebar.jsx, Sidebar.css).
+
+PHASE 2 - Backend Foundation (FastAPI)
+Status: Next immediate phase
+Tasks:
+1. Create Python virtual environment in backend/.
+2. Install FastAPI, Uvicorn, SQLAlchemy, Psycopg, Alembic,
+   Pydantic Settings, PyJWT, pwdlib[argon2], and Pytest.
+3. Organize backend into app/core, app/models, app/schemas, app/api,
+   app/services, and app/main.py.
+4. Configure environment variables (.env and .env.example).
+5. Add CORS configuration for the React frontend origin.
+6. Add health-check endpoint (GET /api/v1/health).
+7. Run the FastAPI server locally and verify in Swagger UI (/docs).
+
+PHASE 3 - PostgreSQL Database and Migrations
+Tasks:
+1. Create local PostgreSQL database.
+2. Configure database connection through Pydantic Settings (.env).
+3. Set up SQLAlchemy engine, session, and Base model.
+4. Initialize Alembic migration configuration.
+5. Create SQLAlchemy models for:
+   users, accounts, ledger_entries, transfers, payees,
+   transfer_approvals, refresh_tokens, audit_logs, and notifications.
+6. Add foreign keys, unique constraints, indexes, and Decimal/Numeric money types.
+7. Generate and apply initial Alembic migrations.
+8. Verify tables and basic DB connectivity.
+
+PHASE 4 - Authentication and Authorization
+Tasks:
+1. Implement user registration (POST /api/v1/auth/register).
+2. Hash and verify passwords using pwdlib + Argon2.
+3. Implement login with JWT access token + HttpOnly refresh cookie
+   (POST /api/v1/auth/login).
+4. Implement token refresh and logout with CSRF protection
+   (POST /api/v1/auth/refresh, POST /api/v1/auth/logout).
+5. Implement current-user endpoint (GET /api/v1/users/me).
+6. Build FastAPI auth dependencies to enforce Customer, Staff, and Admin roles.
+7. Test invalid credentials, expired tokens, disabled users, and forbidden roles.
+
+Security approach:
+- Keep short-lived access tokens in frontend memory where practical.
+- Prefer refresh tokens in Secure, HttpOnly cookies.
+- Add CSRF protection for cookie-based refresh/logout flows.
+- Never store plain-text passwords.
+- Never treat hidden frontend pages as security.
+- Every protected backend endpoint must check identity and permission.
+
+PHASE 5 - Core Banking APIs: Accounts, Beneficiaries & Transfers
+Tasks:
+1. Create account service and endpoints (GET /api/v1/accounts,
+   GET /api/v1/accounts/{id}) enforcing customer ownership.
+2. Add account status handling (active, frozen, closed).
+3. Build beneficiary/payee CRUD endpoints (/api/v1/payees).
+4. Build transfer creation endpoint (POST /api/v1/transfers) and detail endpoint
+   (GET /api/v1/transfers/{id}).
+5. Validate account ownership, status, available funds, limits, and recipient.
+6. Record debit and credit ledger entries atomically with row locking.
+7. Prevent duplicate transfer submissions with idempotency keys.
+8. Record sensitive operations in audit_logs.
+
+IMPORTANT FINANCIAL DATA RULE:
+Do not simply subtract from one account balance and add to another as two
+unrelated updates. Use a database transaction and an immutable ledger model.
+A transfer must either complete all required ledger writes or none of them.
+Use appropriate row locking/concurrency protection to prevent overspending.
+Calculate balances from ledger data or maintain a carefully reconciled balance
+projection updated in the same database transaction.
+
+PHASE 6 - Transactions, Statements & Staff/Admin APIs
+Tasks:
+1. Create paginated and filtered transaction history API
+   (GET /api/v1/transactions) with date, type, amount, and status filters.
+2. Build account statement generation API (GET /api/v1/statements)
+   supporting CSV and PDF downloads.
+3. Build Staff endpoints: customer list/details, pending transfers list,
+   and transfer approve/reject endpoints (/api/v1/transfers/{id}/approve, /reject).
+4. Build Admin endpoints: dashboard stats, customer/staff management,
+   account status management, transfer limit configuration, and audit log viewer.
+5. Test role permissions on every Staff and Admin endpoint.
+
+PHASE 7 - Real-Time WebSockets & Notifications API
+Tasks:
+1. Create notification REST endpoints (list, mark as read/unread).
+2. Create authenticated WebSocket endpoint (/api/v1/ws/notifications)
+   for real-time notifications, balance updates, and transfer status changes.
+3. Trigger WebSocket events on transfer completion, approval/rejection, and alerts.
+4. Keep REST endpoints as the fallback and source of truth.
+
+PHASE 8 - Frontend Core: API Client, Auth & Routing (No Mock Data)
+Tasks:
+1. Create Axios client (src/services/api.js) with base URL, auth header,
+   and token-refresh interceptor.
+2. Configure TanStack Query provider in main.jsx.
+3. Configure React Router with customer, staff, admin, and auth route groups,
+   plus ProtectedRoute and RoleRoute guards.
+4. Build Login and Registration pages using React Hook Form + Zod,
+   connected directly to /api/v1/auth/login and /api/v1/auth/register.
+5. Build Unauthorized and Not Found pages.
+
+PHASE 9 - Frontend Customer Portal (API + WebSocket Connected)
+Tasks:
+1. Build Header.jsx (user profile from /users/me + live notification bell).
+2. Build BalanceCard.jsx and TransactionTable.jsx (with loading/empty/error states).
+3. Build Customer Dashboard (src/pages/customer/Dashboard.jsx) powered by
+   TanStack Query hooks and real backend data.
+4. Build My Accounts, Account Details, Beneficiaries, Transfer Money,
+   Transaction History, Account Statements (CSV/PDF download), Notifications,
+   and Profile/Settings pages.
+5. Add WebSocket client hook with safe reconnect and TanStack Query invalidation.
+
+PHASE 10 - Frontend Staff & Admin Portals
+Tasks:
+1. Build Staff Dashboard, Customer List/Details, Pending Transfers,
+   Transfer Review (approve/reject), and Transaction Monitoring pages.
+2. Build Admin Dashboard, User/Staff Management, Account Management,
+   Transaction Monitoring, Transfer Limits/Settings, and Audit Logs pages.
+3. Connect all views to real Staff/Admin FastAPI endpoints.
+
+PHASE 11 - Testing and Quality
+Tasks:
+1. Backend unit and API integration tests with Pytest.
+2. Authentication, authorization, and role-permission tests.
+3. Transfer, idempotency, insufficient-funds, and concurrent ledger tests.
+4. Frontend component/form tests and E2E testing of customer, staff, and admin flows.
+5. Run linting (oxlint) and production builds; fix console and accessibility issues.
+
+PHASE 12 - Deployment and Documentation
+Tasks:
+1. Prepare production environment variables and production PostgreSQL database.
+2. Deploy backend and frontend with HTTPS and secure cookies.
+3. Apply Alembic migrations in production.
+4. Add structured logs, backups, and basic monitoring.
+5. Document setup, API endpoints, WebSocket events, DB schema, and README.
+
+API ENDPOINT PLAN (PLANNED, NOT YET IMPLEMENTED)
+------------------------------------------------
+Authentication:
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- POST /api/v1/auth/refresh
+- POST /api/v1/auth/logout
+- GET  /api/v1/users/me
+
+Accounts:
+- GET /api/v1/accounts
+- GET /api/v1/accounts/{id}
+
+Transactions and transfers:
+- GET  /api/v1/transactions
+- POST /api/v1/transfers
+- GET  /api/v1/transfers/{id}
+- POST /api/v1/transfers/{id}/approve
+- POST /api/v1/transfers/{id}/reject
+
+Statements:
+- GET /api/v1/statements
+
+Beneficiaries, notifications, staff, and admin endpoints will be designed
+when those phases are implemented. These routes are a proposed starting
+contract, not proof that the endpoints already exist.
+
+FRONTEND-BACKEND INTEGRATION FLOW
+---------------------------------
+1. User opens a React page.
+2. React component uses a service function from src/services.
+3. Axios sends an HTTP request to the FastAPI backend.
+4. FastAPI route receives the request.
+5. Pydantic validates incoming data.
+6. Authentication/authorization dependencies verify the user and role.
+7. Service/business logic applies banking rules.
+8. SQLAlchemy accesses PostgreSQL.
+9. FastAPI returns a structured response.
+10. TanStack Query stores/caches the server response.
+11. React updates the UI.
+12. Errors are handled and displayed clearly.
+
+Recommended frontend organization:
+- src/services/api.js: Axios instance and common API configuration.
+- src/services/authService.js: authentication requests.
+- src/services/accountService.js: account requests.
+- src/services/transferService.js: transfer requests.
+- src/services/transactionService.js: transaction requests.
+- src/hooks/: reusable React hooks, including TanStack Query hooks.
+- src/context/: shared client-side state only where appropriate.
+- src/utils/: formatting and helper functions.
+- src/constants/: routes, labels, and fixed configuration.
+
+INTEGRATION RESPONSIBILITIES
+----------------------------
+React + React Router:
+- Display pages and navigate between them.
+
+React Hook Form + Zod:
+- Capture and validate form input in the browser.
+- Backend must validate again; frontend validation is not a security boundary.
+
+Axios:
+- Communicate with FastAPI using HTTP.
+- Centralize base URL, headers, and error handling.
+
+TanStack Query:
+- Fetch and cache API data.
+- Refetch or invalidate affected data after successful operations.
+- Avoid treating cached frontend data as the authoritative account balance.
+
+FastAPI + Pydantic:
+- Expose APIs and validate request/response structures.
+
+SQLAlchemy + PostgreSQL:
+- Store users, accounts, ledger records, transfers, and other data.
+
+Alembic:
+- Version and apply database schema changes.
+
+JWT + password hashing:
+- Authenticate users and protect APIs.
+- Store password hashes, never passwords.
+
+WebSockets:
+- Push real-time notifications and status updates.
+- REST endpoints remain available for initial data and recovery.
+
+Git + GitHub:
+- Track source code and collaborate/version the project.
+- Commit source files and lockfiles.
+- Do not commit node_modules, virtual environments, .env files,
+  credentials, tokens, or production secrets.
+
+IMPORTANT CONFIGURATION AND SECURITY PRACTICES
+----------------------------------------------
+- Keep secrets in environment variables and local .env files.
+- Add .env to .gitignore; commit only a safe .env.example.
+- Never put database passwords or JWT secrets in React code.
+- Configure CORS to allow only expected frontend origins.
+- Use HTTPS in production.
+- Validate all amounts and account identifiers on the backend.
+- Use Decimal/Numeric for money, not float.
+- Check account ownership on every customer-specific endpoint.
+- Apply authorization checks to staff and admin actions.
+- Record sensitive actions in audit_logs.
+- Use pagination for large lists.
+- Avoid exposing password hashes, tokens, or sensitive internal fields.
+- Use idempotency keys for transfer creation.
+- Use atomic database transactions for financial operations.
+- Add rate limits and sensible login protections before public deployment.
+
+LOCAL DEVELOPMENT COMMANDS
+---------------------------
+Frontend (Windows CMD):
+    cd /d D:\Bank-App\frontend
+    npm install
+    npm run dev
+
+Frontend production build:
+    npm run build
+
+Frontend dependency check:
+    npm list --depth=0
+
+Backend commands will be added after the backend folder and Python environment
+are created. Do not run Linux-only commands in Windows CMD; use commands that
+match the terminal being used.
+
+GIT AND PROJECT HYGIENE
+-----------------------
+- Work in a feature branch for substantial features.
+- Check `git status` before committing.
+- Review changes before staging.
+- Commit meaningful source changes with clear messages.
+- Push the branch to GitHub.
+- Keep package-lock.json committed.
+- Do not commit node_modules or virtual environments.
+- Do not commit .env or credentials.
+- Keep README and this plan updated as the project evolves.
+
+CURRENT PROGRESS - UPDATE THIS SECTION
+--------------------------------------
+Known completed:
+- GitHub repository created and cloned.
+- Initial project structure created (frontend, backend, database, docs).
+- React + Vite frontend set up and dependencies installed.
+- GreenBank branding added to index.html (title + favicon).
+- Sidebar.jsx and Sidebar.css implemented with GreenBank logo & gradient theme.
+
+Not yet implemented:
+- FastAPI backend foundation (venv, app structure, health endpoint).
+- PostgreSQL database, SQLAlchemy models, and Alembic migrations.
+- Authentication, accounts, transfers, ledger, statements, staff/admin APIs.
+- WebSocket notifications endpoint.
+- Remaining frontend pages connected to real backend APIs (no mock data).
+
+NEXT IMMEDIATE TASK
+-------------------
+Start PHASE 2 - Backend Foundation (FastAPI) from scratch:
+1. Create and activate Python virtual environment in D:\Bank-App\backend.
+2. Create requirements.txt and install FastAPI, Uvicorn, SQLAlchemy, Psycopg,
+   Alembic, Pydantic Settings, PyJWT, pwdlib[argon2], and Pytest.
+3. Create backend folder structure:
+   backend/app/core/config.py
+   backend/app/api/v1/health.py
+   backend/app/main.py
+   backend/.env & backend/.env.example
+4. Run Uvicorn and verify GET /api/v1/health works.
+
+HOW TO CONTINUE IN A FUTURE CHAT
+--------------------------------
+When sharing this file with ChatGPT, use this instruction:
+
+"Read this Banking Application Master Project Plan completely. Treat it as
+the source of truth for the project scope, phases, features, technology stack,
+architecture, API plan, and integrations. First check the Current Progress
+and Next Immediate Task sections. Continue from the next unfinished task.
+Teach me step by step as a beginner. Give exact commands and complete code
+for the current step, explain where each file goes and what it does, and wait
+for me to test and share the result before moving to the next major step.
+Do not change the agreed technologies or project architecture without
+explaining the reason and asking me first."
+
+END OF MASTER PROJECT PLAN
+=========================

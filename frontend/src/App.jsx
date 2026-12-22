@@ -3,25 +3,19 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import Sidebar from './components/layout/Sidebar'
 
 
 function App() {
+
+  const [activePage, setActivePage] = useState('dashboard');
+
   return (
-    <div>
-      <h1>Welcome to Banking Application</h1>
-
-      <p>
-        Your banking application is under development.
-      </p>
-
-      <h2>Our Banking Services</h2>
-
-      <ul>
-        <li>Account Management</li>
-        <li>Money Transfers</li>
-        <li>Transaction History</li>
-        <li>Account Statements</li>
-      </ul>
+    <div style={{ display: 'flex' }}>
+      <Sidebar activeItem={activePage} onSelect={setActivePage} />
+      <main style={{ padding: '24px', flex: 1, textAlign: 'left' }}>
+        <h2>Active Section: {activePage}</h2>
+      </main>
     </div>
   );
 }
